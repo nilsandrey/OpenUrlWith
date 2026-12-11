@@ -23,7 +23,7 @@ if (-not $Package) {
 }
 
 $certificatePath = Join-Path $PSScriptRoot 'PorDonde_cert.pfx'
-$packagePath = Join-Path $PSScriptRoot 'PorDonde_1.4.0.0_x64.msix'
+$packagePath = Join-Path $PSScriptRoot 'PorDonde_1.4.1.0_x64.msix'
 if (Test-Path -LiteralPath $packagePath) {
     Remove-Item -LiteralPath $packagePath -Force
 }

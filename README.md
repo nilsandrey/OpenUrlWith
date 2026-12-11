@@ -54,7 +54,7 @@ Trust the generated certificate once from an elevated terminal, then install the
 
 ```powershell
 winapp cert install .\PorDonde_cert.pfx
-Add-AppxPackage .\PorDonde_1.4.0.0_x64.msix
+Add-AppxPackage .\PorDonde_1.4.1.0_x64.msix
 ```
 
 Development certificates are for local sideloading only. Use an organization or Store certificate and a trusted timestamp for distribution.

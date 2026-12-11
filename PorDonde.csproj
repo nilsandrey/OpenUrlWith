@@ -20,9 +20,9 @@
     <Nullable>enable</Nullable>
     <AssemblyTitle>PorDonde</AssemblyTitle>
     <AssemblyDescription>Choose which browser and profile opens each web link</AssemblyDescription>
-    <Version>1.4.0</Version>
-    <AssemblyVersion>1.4.0.0</AssemblyVersion>
-    <FileVersion>1.4.0.0</FileVersion>
+    <Version>1.4.1</Version>
+    <AssemblyVersion>1.4.1.0</AssemblyVersion>
+    <FileVersion>1.4.1.0</FileVersion>
     <Copyright>Copyright (c) 2025</Copyright>
   </PropertyGroup>
 
