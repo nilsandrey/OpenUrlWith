@@ -1,9 +1,9 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using OpenWithTool.Services;
-using OpenWithTool.ViewModels;
+using PorDonde.Services;
+using PorDonde.ViewModels;
 
-namespace OpenWithTool.Views;
+namespace PorDonde.Views;
 
 public sealed partial class SettingsWindow : Window
 {
@@ -26,8 +26,8 @@ public sealed partial class SettingsWindow : Window
 
     public static string RegistrationTitle(bool isRegistered) => isRegistered ? "Registered" : "Not registered";
     public static string RegistrationMessage(bool isRegistered) => isRegistered
-        ? "OpenWith Tool is registered as a browser."
-        : "OpenWith Tool is not registered as a browser.";
+        ? "PorDonde is registered as a browser."
+        : "PorDonde is not registered as a browser.";
     public static InfoBarSeverity RegistrationSeverity(bool isRegistered) => isRegistered
         ? InfoBarSeverity.Success
         : InfoBarSeverity.Warning;

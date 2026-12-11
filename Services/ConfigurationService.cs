@@ -3,9 +3,9 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using System.IO;
-using OpenWithTool.Models;
+using PorDonde.Models;
 
-namespace OpenWithTool.Services;
+namespace PorDonde.Services;
 
 public interface IConfigurationService
 {
@@ -26,7 +26,7 @@ public class ConfigurationService : IConfigurationService
     public ConfigurationService()
     {
         var appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-        var appFolder = Path.Combine(appDataPath, "OpenWithTool");
+        var appFolder = Path.Combine(appDataPath, "PorDonde");
         Directory.CreateDirectory(appFolder);
         _settingsPath = Path.Combine(appFolder, "settings.json");
     }

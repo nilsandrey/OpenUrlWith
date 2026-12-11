@@ -1,10 +1,10 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using OpenWithTool.Models;
-using OpenWithTool.Services;
-using OpenWithTool.ViewModels;
+using PorDonde.Models;
+using PorDonde.Services;
+using PorDonde.ViewModels;
 
-namespace OpenWithTool.Views;
+namespace PorDonde.Views;
 
 public sealed partial class SitesSettingsWindow : Window
 {

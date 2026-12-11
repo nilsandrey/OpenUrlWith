@@ -1,9 +1,9 @@
-# OpenWith Tool Installation Script
+# PorDonde Installation Script
 # Run as Administrator
 
 param(
     [switch]$Uninstall,
-    [string]$InstallPath = "C:\Program Files\OpenWithTool"
+    [string]$InstallPath = "C:\Program Files\PorDonde"
 )
 
 function Test-Administrator {
@@ -11,15 +11,15 @@ function Test-Administrator {
     return $currentPrincipal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 }
 
-function Register-OpenWithTool {
+function Register-PorDonde {
     param([string]$ExePath)
     
-    Write-Host "Registering OpenWith Tool as browser..." -ForegroundColor Green
+    Write-Host "Registering PorDonde as browser..." -ForegroundColor Green
     
     # Register as browser
-    $browserKey = "HKLM:\SOFTWARE\Clients\StartMenuInternet\OpenWithTool"
+    $browserKey = "HKLM:\SOFTWARE\Clients\StartMenuInternet\PorDonde"
     New-Item -Path $browserKey -Force | Out-Null
-    Set-ItemProperty -Path $browserKey -Name "(Default)" -Value "OpenWith Tool - Browser Selector"
+    Set-ItemProperty -Path $browserKey -Name "(Default)" -Value "PorDonde - Browser Selector"
     
     # Default icon
     $iconKey = "$browserKey\DefaultIcon"
@@ -42,28 +42,28 @@ function Register-OpenWithTool {
     # Capabilities
     $capKey = "$browserKey\Capabilities"
     New-Item -Path $capKey -Force | Out-Null
-    Set-ItemProperty -Path $capKey -Name "ApplicationName" -Value "OpenWith Tool - Browser Selector"
+    Set-ItemProperty -Path $capKey -Name "ApplicationName" -Value "PorDonde - Browser Selector"
     Set-ItemProperty -Path $capKey -Name "ApplicationDescription" -Value "Browser selection tool for opening web links"
     Set-ItemProperty -Path $capKey -Name "ApplicationIcon" -Value "$ExePath,0"
     
     # File associations
     $fileKey = "$capKey\FileAssociations"
     New-Item -Path $fileKey -Force | Out-Null
-    Set-ItemProperty -Path $fileKey -Name ".htm" -Value "OpenWithToolHTML"
-    Set-ItemProperty -Path $fileKey -Name ".html" -Value "OpenWithToolHTML"
+    Set-ItemProperty -Path $fileKey -Name ".htm" -Value "PorDondeHTML"
+    Set-ItemProperty -Path $fileKey -Name ".html" -Value "PorDondeHTML"
     
     # URL associations
     $urlKey = "$capKey\URLAssociations"
     New-Item -Path $urlKey -Force | Out-Null
-    Set-ItemProperty -Path $urlKey -Name "http" -Value "OpenWithToolURL"
-    Set-ItemProperty -Path $urlKey -Name "https" -Value "OpenWithToolURL"
+    Set-ItemProperty -Path $urlKey -Name "http" -Value "PorDondeURL"
+    Set-ItemProperty -Path $urlKey -Name "https" -Value "PorDondeURL"
     
     # Register in RegisteredApplications
     $regKey = "HKLM:\SOFTWARE\RegisteredApplications"
-    Set-ItemProperty -Path $regKey -Name "OpenWithTool" -Value "SOFTWARE\Clients\StartMenuInternet\OpenWithTool\Capabilities"
+    Set-ItemProperty -Path $regKey -Name "PorDonde" -Value "SOFTWARE\Clients\StartMenuInternet\PorDonde\Capabilities"
     
     # Register URL protocols
-    $urlProtocolKey = "HKCR:\OpenWithToolURL"
+    $urlProtocolKey = "HKCR:\PorDondeURL"
     New-Item -Path $urlProtocolKey -Force | Out-Null
     Set-ItemProperty -Path $urlProtocolKey -Name "(Default)" -Value "URL:http Protocol"
     Set-ItemProperty -Path $urlProtocolKey -Name "URL Protocol" -Value ""
@@ -77,7 +77,7 @@ function Register-OpenWithTool {
     Set-ItemProperty -Path $urlCommandKey -Name "(Default)" -Value "`"$ExePath`" `"%1`""
     
     # Register HTML file type
-    $htmlKey = "HKCR:\OpenWithToolHTML"
+    $htmlKey = "HKCR:\PorDondeHTML"
     New-Item -Path $htmlKey -Force | Out-Null
     Set-ItemProperty -Path $htmlKey -Name "(Default)" -Value "HTML Document"
     
@@ -92,18 +92,18 @@ function Register-OpenWithTool {
     Write-Host "Registration completed successfully!" -ForegroundColor Green
 }
 
-function Unregister-OpenWithTool {
-    Write-Host "Unregistering OpenWith Tool..." -ForegroundColor Yellow
+function Unregister-PorDonde {
+    Write-Host "Unregistering PorDonde..." -ForegroundColor Yellow
     
     # Remove browser registration
-    Remove-Item -Path "HKLM:\SOFTWARE\Clients\StartMenuInternet\OpenWithTool" -Recurse -Force -ErrorAction SilentlyContinue
+    Remove-Item -Path "HKLM:\SOFTWARE\Clients\StartMenuInternet\PorDonde" -Recurse -Force -ErrorAction SilentlyContinue
     
     # Remove from RegisteredApplications
-    Remove-ItemProperty -Path "HKLM:\SOFTWARE\RegisteredApplications" -Name "OpenWithTool" -ErrorAction SilentlyContinue
+    Remove-ItemProperty -Path "HKLM:\SOFTWARE\RegisteredApplications" -Name "PorDonde" -ErrorAction SilentlyContinue
     
     # Remove URL protocols
-    Remove-Item -Path "HKCR:\OpenWithToolURL" -Recurse -Force -ErrorAction SilentlyContinue
-    Remove-Item -Path "HKCR:\OpenWithToolHTML" -Recurse -Force -ErrorAction SilentlyContinue
+    Remove-Item -Path "HKCR:\PorDondeURL" -Recurse -Force -ErrorAction SilentlyContinue
+    Remove-Item -Path "HKCR:\PorDondeHTML" -Recurse -Force -ErrorAction SilentlyContinue
     
     Write-Host "Unregistration completed!" -ForegroundColor Green
 }
@@ -115,20 +115,20 @@ if (-not (Test-Administrator)) {
 }
 
 if ($Uninstall) {
-    Unregister-OpenWithTool
+    Unregister-PorDonde
 } else {
-    $exePath = Join-Path $InstallPath "OpenWithTool.exe"
+    $exePath = Join-Path $InstallPath "PorDonde.exe"
     
     if (-not (Test-Path $exePath)) {
-        Write-Error "OpenWithTool.exe not found at: $exePath"
+        Write-Error "PorDonde.exe not found at: $exePath"
         Write-Host "Please ensure the application is installed at the specified location."
         exit 1
     }
     
-    Register-OpenWithTool -ExePath $exePath
+    Register-PorDonde -ExePath $exePath
     
     Write-Host ""
-    Write-Host "OpenWith Tool has been registered as a browser!" -ForegroundColor Green
+    Write-Host "PorDonde has been registered as a browser!" -ForegroundColor Green
     Write-Host "You can now set it as your default browser in Windows Settings." -ForegroundColor Cyan
     Write-Host ""
     Write-Host "To open Windows Settings for default apps:" -ForegroundColor Yellow

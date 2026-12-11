@@ -1,11 +1,11 @@
 Windows Registry Editor Version 5.00
 
-; Unregister OpenWith Tool as a browser
-[-HKEY_LOCAL_MACHINE\SOFTWARE\Clients\StartMenuInternet\OpenWithTool]
+; Unregister PorDonde as a browser
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Clients\StartMenuInternet\PorDonde]
 
 [HKEY_LOCAL_MACHINE\SOFTWARE\RegisteredApplications]
-"OpenWithTool"=-
+"PorDonde"=-
 
 ; Remove URL protocol handlers
-[-HKEY_CLASSES_ROOT\OpenWithToolURL]
-[-HKEY_CLASSES_ROOT\OpenWithToolHTML]
+[-HKEY_CLASSES_ROOT\PorDondeURL]
+[-HKEY_CLASSES_ROOT\PorDondeHTML]

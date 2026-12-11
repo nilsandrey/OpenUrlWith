@@ -1,11 +1,11 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
-using OpenWithTool.Services;
-using OpenWithTool.ViewModels;
-using OpenWithTool.Views;
+using PorDonde.Services;
+using PorDonde.ViewModels;
+using PorDonde.Views;
 
-namespace OpenWithTool;
+namespace PorDonde;
 
 public partial class App : Application
 {

@@ -1,9 +1,9 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using OpenWithTool.Models;
-using OpenWithTool.Services;
+using PorDonde.Models;
+using PorDonde.Services;
 
-namespace OpenWithTool.ViewModels;
+namespace PorDonde.ViewModels;
 
 public partial class SettingsWindowViewModel : ObservableObject
 {
@@ -136,13 +136,13 @@ public partial class SettingsWindowViewModel : ObservableObject
     [RelayCommand]
     private async Task RegisterBrowserAsync()
     {
-        StatusMessage = "Registering OpenWith Tool...";
+        StatusMessage = "Registering PorDonde...";
         try
         {
             var success = await _urlProtocolRegistrationService.RegisterElevatedAsync();
             IsRegisteredAsDefaultBrowser = success || _urlProtocolRegistrationService.IsRegisteredAsDefaultBrowser();
             StatusMessage = success
-                ? "Registered. Choose OpenWith Tool in Windows Default apps."
+                ? "Registered. Choose PorDonde in Windows Default apps."
                 : "Browser registration failed.";
         }
         catch (Exception ex)

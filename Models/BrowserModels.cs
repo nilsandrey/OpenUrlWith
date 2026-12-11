@@ -1,7 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using Newtonsoft.Json;
 
-namespace OpenWithTool.Models;
+namespace PorDonde.Models;
 
 public sealed class BrowserInfo : ObservableObject
 {

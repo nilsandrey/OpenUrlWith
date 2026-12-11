@@ -4,7 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Security.Principal;
 
-namespace OpenWithTool.Services;
+namespace PorDonde.Services;
 
 public interface IUrlProtocolRegistrationService
 {
@@ -18,8 +18,8 @@ public interface IUrlProtocolRegistrationService
 
 public class UrlProtocolRegistrationService : IUrlProtocolRegistrationService
 {
-    private const string AppName = "OpenWithTool";
-    private const string AppDescription = "OpenWith Tool - Browser Selector";
+    private const string AppName = "PorDonde";
+    private const string AppDescription = "PorDonde - Browser Selector";
 
     public bool IsRegisteredAsDefaultBrowser()
     {

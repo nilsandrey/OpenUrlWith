@@ -4,7 +4,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-dotnet publish "$PSScriptRoot\OpenWithTool.csproj" `
+dotnet publish "$PSScriptRoot\PorDonde.csproj" `
     -c Release `
     -r win-x64 `
     --self-contained `
@@ -22,8 +22,8 @@ if (-not $Package) {
     exit 0
 }
 
-$certificatePath = Join-Path $PSScriptRoot 'OpenWithTool_cert.pfx'
-$packagePath = Join-Path $PSScriptRoot 'OpenWithTool_1.3.0.0_x64.msix'
+$certificatePath = Join-Path $PSScriptRoot 'PorDonde_cert.pfx'
+$packagePath = Join-Path $PSScriptRoot 'PorDonde_1.4.0.0_x64.msix'
 if (Test-Path -LiteralPath $packagePath) {
     Remove-Item -LiteralPath $packagePath -Force
 }
@@ -32,7 +32,7 @@ $packageArguments = @(
     'package',
     $outputDirectory,
     '--manifest', "$PSScriptRoot\Package.appxmanifest",
-    '--executable', 'OpenWithTool.exe',
+    '--executable', 'PorDonde.exe',
     '--output', $packagePath
 )
 

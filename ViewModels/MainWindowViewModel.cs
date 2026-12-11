@@ -2,10 +2,10 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.UI.Dispatching;
-using OpenWithTool.Models;
-using OpenWithTool.Services;
+using PorDonde.Models;
+using PorDonde.Services;
 
-namespace OpenWithTool.ViewModels;
+namespace PorDonde.ViewModels;
 
 public partial class MainWindowViewModel : ObservableObject, IDisposable
 {
