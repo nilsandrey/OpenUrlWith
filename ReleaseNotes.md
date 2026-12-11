@@ -1,5 +1,16 @@
 # Release Notes
 
+## 1.4.1 - 2026-12-11
+
+- Removed the transitional "Upgrading From OpenWith Tool" section from the README; the upgrade guidance below is now kept here in the release notes instead.
+- Upgrading from OpenWith Tool: PorDonde stores its settings in `%APPDATA%\PorDonde` instead of the old `%APPDATA%\OpenWithTool` folder, and registers itself under the new name. To keep your existing settings, remembered-site rules, and browser cache, copy the old folder's contents over with this PowerShell command before or after installing PorDonde:
+
+  ```powershell
+  New-Item -ItemType Directory -Force "$env:APPDATA\PorDonde" | Out-Null; Copy-Item "$env:APPDATA\OpenWithTool\*" "$env:APPDATA\PorDonde" -Recurse -Force
+  ```
+
+  Then register PorDonde from its Settings page and choose PorDonde for the HTTP and HTTPS associations in Windows **Default apps**. Once everything works, the old `%APPDATA%\OpenWithTool` folder can be deleted.
+
 ## 1.4.0 - 2026-12-11
 
 - Renamed the app from OpenWith Tool to PorDonde ("which way?" in Spanish), to avoid confusion with Windows' own native "Open with" tool, OpenWith. The executable, package, browser registration, and settings folder now use the PorDonde name.

@@ -15,16 +15,6 @@ PorDonde was formerly OpenWith Tool (repository: OpenUrlWith). It was renamed to
 - Provides a focused profile picker for a preferred browser.
 - Stores settings and browser cache per user under `%APPDATA%\PorDonde`.
 
-## Upgrading From OpenWith Tool
-
-PorDonde stores its settings in `%APPDATA%\PorDonde` instead of the old `%APPDATA%\OpenWithTool` folder, and registers itself under the new name. To keep your existing settings, remembered-site rules, and browser cache, copy the old folder's contents over with this PowerShell command before or after installing PorDonde:
-
-```powershell
-New-Item -ItemType Directory -Force "$env:APPDATA\PorDonde" | Out-Null; Copy-Item "$env:APPDATA\OpenWithTool\*" "$env:APPDATA\PorDonde" -Recurse -Force
-```
-
-Then register PorDonde from its Settings page and choose PorDonde for the HTTP and HTTPS associations in Windows **Default apps**, as described under Browser Registration below. Once everything works, the old `%APPDATA%\OpenWithTool` folder can be deleted.
-
 ## Requirements
 
 - Windows 10 version 1809 or later, or Windows 11.
@@ -64,7 +54,7 @@ Trust the generated certificate once from an elevated terminal, then install the
 
 ```powershell
 winapp cert install .\PorDonde_cert.pfx
-Add-AppxPackage .\PorDonde_1.4.0.0_x64.msix
+Add-AppxPackage .\PorDonde_1.4.1.0_x64.msix
 ```
 
 Development certificates are for local sideloading only. Use an organization or Store certificate and a trusted timestamp for distribution.
