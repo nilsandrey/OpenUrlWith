@@ -3,7 +3,7 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Windows.Graphics;
 
-namespace OpenWithTool.Services;
+namespace PorDonde.Services;
 
 public interface IWindowingService
 {

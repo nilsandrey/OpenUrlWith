@@ -6,7 +6,7 @@ The checked-in identity set is derived from `Assets/LogoMaster.png`, a 1024x1024
 
 When replacing or regenerating them:
 
-1. Keep every filename referenced by `OpenWithTool.csproj` and `Package.appxmanifest`.
+1. Keep every filename referenced by `PorDonde.csproj` and `Package.appxmanifest`.
 2. Provide the matching scale and target-size variants, including transparent unplated icons.
 3. Preserve the ICO file with at least 32, 48, and 256 pixel sizes.
 4. Build an MSIX and verify the title bar, taskbar, Start menu, and Default apps presentation.

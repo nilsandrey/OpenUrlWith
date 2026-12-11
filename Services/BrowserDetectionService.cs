@@ -7,9 +7,9 @@ using System;
 using System.Reflection;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using OpenWithTool.Models;
+using PorDonde.Models;
 
-namespace OpenWithTool.Services;
+namespace PorDonde.Services;
 
 public interface IBrowserDetectionService
 {
@@ -27,7 +27,7 @@ public class BrowserDetectionService : IBrowserDetectionService
         _configService = configService;
         _cacheFilePath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-            "OpenWithTool",
+            "PorDonde",
             "browser_cache.json");
         
         Directory.CreateDirectory(Path.GetDirectoryName(_cacheFilePath)!);

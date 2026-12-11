@@ -3,7 +3,7 @@ using System.Drawing.Imaging;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace OpenWithTool.Services;
+namespace PorDonde.Services;
 
 public interface IBrowserIconService
 {
@@ -18,7 +18,7 @@ public sealed class BrowserIconService : IBrowserIconService
     {
         _iconCacheDirectory = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-            "OpenWithTool",
+            "PorDonde",
             "icons");
         Directory.CreateDirectory(_iconCacheDirectory);
     }

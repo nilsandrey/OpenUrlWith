@@ -1,5 +1,14 @@
 # Release Notes
 
+## 1.4.0 - 2026-12-11
+
+- Renamed the app from OpenWith Tool to PorDonde ("which way?" in Spanish), to avoid confusion with Windows' own native "Open with" tool, OpenWith. The executable, package, browser registration, and settings folder now use the PorDonde name.
+- Existing users: copy your settings and rules from the old folder with this PowerShell command, then register PorDonde and re-pick it in Windows Default apps:
+
+  ```powershell
+  New-Item -ItemType Directory -Force "$env:APPDATA\PorDonde" | Out-Null; Copy-Item "$env:APPDATA\OpenWithTool\*" "$env:APPDATA\PorDonde" -Recurse -Force
+  ```
+
 ## 1.3.0 - 2026-07-31
 
 - Migrated the desktop interface from WPF to WinUI 3 and the Windows App SDK.

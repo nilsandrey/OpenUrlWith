@@ -29,17 +29,17 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Restore
-        run: dotnet restore openwith-tool.sln -p:Platform=x64
+        run: dotnet restore PorDonde.sln -p:Platform=x64
 
       - name: Build
-        run: dotnet build openwith-tool.sln --configuration Release --no-restore -p:Platform=x64
+        run: dotnet build PorDonde.sln --configuration Release --no-restore -p:Platform=x64
 
       - name: Test
-        run: dotnet test openwith-tool.sln --configuration Release --no-build --no-restore --verbosity normal -p:Platform=x64
+        run: dotnet test PorDonde.sln --configuration Release --no-build --no-restore --verbosity normal -p:Platform=x64
 
       - name: Publish win-x64
         if: github.event_name != 'pull_request'
-        run: dotnet publish OpenWithTool.csproj --configuration Release --runtime win-x64 --self-contained true --output publish
+        run: dotnet publish PorDonde.csproj --configuration Release --runtime win-x64 --self-contained true --output publish
 
       - name: Report unsigned release
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && env.HAS_WINDOWS_SIGNING_CERTIFICATE != 'true'
@@ -95,14 +95,14 @@ jobs:
       - name: Package release artifact
         if: github.event_name != 'pull_request'
         shell: pwsh
-        run: Compress-Archive -Path publish\* -DestinationPath OpenWithTool-win-x64.zip -Force
+        run: Compress-Archive -Path publish\* -DestinationPath PorDonde-win-x64.zip -Force
 
       - name: Upload artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v6
         with:
-          name: OpenWithTool-win-x64
-          path: OpenWithTool-win-x64.zip
+          name: PorDonde-win-x64
+          path: PorDonde-win-x64.zip
 
 
   release:
@@ -134,7 +134,7 @@ jobs:
       - name: Download release artifact
         uses: actions/download-artifact@v6
         with:
-          name: OpenWithTool-win-x64
+          name: PorDonde-win-x64
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
@@ -142,5 +142,5 @@ jobs:
           tag_name: release-${{ steps.release_number.outputs.number }}
           target_commitish: ${{ github.sha }}
           name: ${{ steps.release_number.outputs.number }}
-          files: OpenWithTool-win-x64.zip
+          files: PorDonde-win-x64.zip
           generate_release_notes: true

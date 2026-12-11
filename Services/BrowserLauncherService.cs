@@ -1,9 +1,9 @@
 using System;
 using System.Diagnostics;
 using System.Threading.Tasks;
-using OpenWithTool.Models;
+using PorDonde.Models;
 
-namespace OpenWithTool.Services;
+namespace PorDonde.Services;
 
 public interface IBrowserLauncherService
 {
